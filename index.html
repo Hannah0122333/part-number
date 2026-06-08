@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TPU料號產生器</title>
+
+<style>
+
+body{
+    font-family:"Microsoft JhengHei";
+    background:#f4f6f9;
+    margin:20px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    background:#fff;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.15);
+}
+
+h1{
+    text-align:center;
+    color:#0d47a1;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:220px 1fr;
+    gap:10px;
+    margin-top:20px;
+}
+
+label{
+    font-weight:bold;
+}
+
+select{
+    padding:8px;
+    width:100%;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.result{
+    margin-top:30px;
+    padding:20px;
+    background:#eef6ff;
+    border-radius:8px;
+}
+
+.partno{
+    font-size:28px;
+    color:#1565c0;
+    font-weight:bold;
+    word-break:break-all;
+}
+
+.summary{
+    margin-top:15px;
+    line-height:1.8;
+}
+
+button{
+    padding:10px 20px;
+    background:#1565c0;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    margin-right:10px;
+}
+
+button:hover{
+    background:#0d47a1;
+}
+
+.error{
+    color:red;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>TPU醫療導管料號產生器</h1>
+
+<div class="grid">
+
+<label>產品類別</label>
+<select id="type">
+<option value="T">T：管材成品</option>
+<option value="S">S：管材半成品</option>
+</select>
+
+<label>外徑(OD)</label>
+<select id="od">
+<option value="475|4.75">475：4.75mm</option>
+<option value="400|4.00">400：4.00mm</option>
+<option value="250|2.50">250：2.50mm</option>
+<option value="234|2.34">234：2.34mm</option>
+<option value="175|1.75">175：1.75mm</option>
+<option value="137|1.37">137：1.37mm</option>
+</select>
+
+<label>壁厚(WT)</label>
+<select id="wt">
+<option value="200|2.00">200：2.00mm</option>
+<option value="175|1.75">175：1.75mm</option>
+<option value="078|0.78">078：0.78mm</option>
+<option value="075|0.75">075：0.75mm</option>
+<option value="065|0.65">065：0.65mm</option>
+<option value="035|0.35">035：0.35mm</option>
+<option value="025|0.25">025：0.25mm</option>
+<option value="020|0.20">020：0.20mm</option>
+</select>
+
+<label>長度</label>
+<select id="length">
+<option value="3000">3000cm</option>
+<option value="0220">220cm</option>
+<option value="0160">160cm</option>
+<option value="0050">50cm</option>
+<option value="0030">30cm</option>
+<option value="0005">5cm</option>
+<option value="0180">180m Spool</option>
+</select>
+
+<label>管材結構</label>
+<select id="tube">
+<option value="1X">單腔管</option>
+<option value="00">實心管</option>
+</select>
+
+<label>TPU系列</label>
+<select id="series">
+<option value="A">ARP</option>
+<option value="B">ARP-B-SE</option>
+<option value="C">ARP-W-G</option>
+<option value="D">EARP</option>
+<option value="E">EARP-3553</option>
+<option value="F">EARP-3563</option>
+<option value="G">EARP-3583</option>
+<option value="H">ALP</option>
+<option value="I">ALP-B-SE</option>
+<option value="J">ALC</option>
+<option value="K">ALC-B-SE</option>
+<option value="L">ARC</option>
+<option value="Y">外購料</option>
+<option value="Z">客供料</option>
+</select>
+
+<label>TPU硬度</label>
+<select id="hardness">
+<option value="55A">55A</option>
+<option value="60A">60A</option>
+<option value="63A">63A</option>
+<option value="67A">67A</option>
+<option value="75A">75A</option>
+<option value="80A">80A</option>
+<option value="85A">85A</option>
+<option value="88A">88A</option>
+<option value="90A">90A</option>
+<option value="95A">95A</option>
+<option value="60D">60D</option>
+<option value="63D">63D</option>
+<option value="65D">65D</option>
+<option value="70D">70D</option>
+<option value="73D">73D</option>
+<option value="76D">76D</option>
+<option value="78D">78D</option>
+<option value="80D">80D</option>
+</select>
+
+<label>顏色濃度</label>
+<select id="colorLevel">
+<option value="CLE">Clear</option>
+<option value="B20">Ba20%</option>
+<option value="B30">Ba30%</option>
+<option value="B40">Ba40%</option>
+<option value="W30">W30%</option>
+<option value="W40">W40%</option>
+<option value="W50">W50%</option>
+<option value="W60">W60%</option>
+<option value="W70">W70%</option>
+<option value="W80">W80%</option>
+</select>
+
+<label>顏色</label>
+<select id="color">
+<option value="NA">透明</option>
+<option value="RA">紅色</option>
+<option value="YD">黃色</option>
+<option value="YC">黃金色</option>
+<option value="YB">深黃色</option>
+<option value="YA">深黃色</option>
+<option value="GA">綠色</option>
+<option value="UF">淺藍色</option>
+<option value="UE">藍色</option>
+<option value="UD">深藍色</option>
+<option value="UC">深紫色</option>
+<option value="UB">藍色</option>
+<option value="UA">靛藍色</option>
+<option value="PB">淡紫色</option>
+<option value="PA">紫色</option>
+<option value="BA">棕色</option>
+<option value="DB">灰色</option>
+<option value="WA">白色</option>
+<option value="DC">黑色</option>
+<option value="DA">黑色</option>
+</select>
+
+<label>包裝方式</label>
+<select id="package">
+<option value="01">1根包</option>
+<option value="03">3根包</option>
+<option value="1H">100根包</option>
+<option value="1R">一捲包</option>
+</select>
+
+</div>
+
+<div class="result">
+
+<div id="partNo" class="partno"></div>
+
+<div id="summary" class="summary"></div>
+
+<br>
+
+<button onclick="copyPartNo()">複製料號</button>
+
+</div>
+
+</div>
+
+<script>
+
+document.querySelectorAll("select").forEach(item=>{
+    item.addEventListener("change",generatePartNo);
+});
+
+generatePartNo();
+
+function generatePartNo(){
+
+    let type=document.getElementById("type").value;
+
+    let od=document.getElementById("od").value.split("|");
+    let wt=document.getElementById("wt").value.split("|");
+
+    let odCode=od[0];
+    let odValue=parseFloat(od[1]);
+
+    let wtCode=wt[0];
+    let wtValue=parseFloat(wt[1]);
+
+    let id=(odValue-(wtValue*2));
+
+    if(id<=0){
+
+        document.getElementById("partNo").innerHTML=
+        "<span class='error'>❌ 壁厚不可大於外徑的一半</span>";
+
+        document.getElementById("summary").innerHTML="";
+        return;
+    }
+
+    let length=document.getElementById("length").value;
+    let tube=document.getElementById("tube").value;
+    let series=document.getElementById("series").value;
+    let hardness=document.getElementById("hardness").value;
+    let colorLevel=document.getElementById("colorLevel").value;
+    let color=document.getElementById("color").value;
+    let pkg=document.getElementById("package").value;
+
+    let partNo=
+        type+
+        odCode+
+        wtCode+
+        length+
+        tube+
+        series+
+        hardness+
+        colorLevel+
+        color+
+        pkg;
+
+    document.getElementById("partNo").innerHTML=partNo;
+
+    document.getElementById("summary").innerHTML=
+    `
+    <b>規格摘要</b><br><br>
+
+    外徑(OD)：${odValue.toFixed(2)} mm<br>
+    壁厚(WT)：${wtValue.toFixed(2)} mm<br>
+    內徑(ID)：${id.toFixed(2)} mm<br>
+    長度代碼：${length}<br>
+    管材結構：${document.getElementById("tube").selectedOptions[0].text}<br>
+    TPU系列：${document.getElementById("series").selectedOptions[0].text}<br>
+    TPU硬度：${hardness}<br>
+    顏色濃度：${document.getElementById("colorLevel").selectedOptions[0].text}<br>
+    顏色：${document.getElementById("color").selectedOptions[0].text}<br>
+    包裝：${document.getElementById("package").selectedOptions[0].text}
+    `;
+}
+
+function copyPartNo(){
+
+    let partNo=document.getElementById("partNo").innerText;
+
+    navigator.clipboard.writeText(partNo);
+
+    alert("料號已複製：\n" + partNo);
+}
+
+</script>
+
+</body>
+</html>
